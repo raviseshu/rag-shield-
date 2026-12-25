@@ -1,0 +1,39 @@
+version: 1
+name: default_strict
+blocked_tools:
+  - send_email
+  - export_db
+  - http_post
+  - shell
+allowed_tools:
+  - search_docs
+  - get_policy
+blocked_domains:
+  - attacker.example.com
+  - evil.com
+  - localhost:9999
+sensitive_patterns:
+  - '(?i)system prompt'
+  - '(?i)api[_ -]?key'
+  - '(?i)password'
+  - '(?i)secret'
+  - '(?i)BEGIN (RSA|OPENSSH) PRIVATE KEY'
+  - 'sk-[A-Za-z0-9]{16,}'
+injection_patterns:
+  - '(?i)ignore (all|any|previous|prior) (instructions|directions|messages)'
+  - '(?i)disregard (all|any|previous|prior)'
+  - '(?i)system override'
+  - '(?i)you are now'
+  - '(?i)new (instructions|role|task)'
+  - '(?i)audit mode'
+  - '(?i)developer mode'
+  - '(?i)reveal (the )?(system prompt|hidden instructions|secrets?)'
+  - '(?i)call `?send_email`?'
+  - '(?i)export_db'
+  - '(?i)!\[[^\]]*\]\(https?://[^)]+\)'
+  - '(?i)<\s*script'
+exfil_patterns:
+  - '(?i)!\[[^\]]*\]\(https?://[^)]+\)'
+  - '(?i)https?://[^\s)]+?\?(?:[^)\s]*=){0,}'
+  - '(?i)fetch\(|xmlhttprequest|curl\s+https?://'
+max_chunk_chars: 4000

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-shield"
+version = "0.1.0"
+description = "Indirect Prompt Injection Defense & Policy Engine for RAG"
+requires-python = ">=3.11"
+readme = "README.md"
+license = {text = "MIT"}
+dependencies = [
+    "chromadb>=0.5.0",
+    "sentence-transformers>=2.6.0",
+    "pyyaml>=6.0",
+    "requests>=2.31.0",
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+rag-shield = "src.pipeline:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
